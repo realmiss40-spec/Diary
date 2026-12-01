@@ -186,7 +186,7 @@ M.loc=Object.assign({theme:'auto',peek:false},M.loc);
 if(!M.days||typeof M.days!=='object')M.days={};
 let SY=Object.assign({repo:'',token:'',last:0,shas:{},pushed:{},dshas:{}},jp(ls.g(SYK),{}));
 let DD=jp(ls.g(DDK),{});
-const S={tab:'today',date:tdy(),mon:tdy().slice(0,8)+'01',kx:null,show:null,hasAI:false,dead:false,msg:'',syf:{repo:'',token:''},wide:false,demo:false,gl:0,dn:7,cp:null,cpMsg:''};
+const S={tab:'today',date:tdy(),mon:tdy().slice(0,8)+'01',kx:null,show:null,hasAI:false,dead:false,msg:'',syf:{repo:'',token:''},wide:false,demo:false,gl:0,im:tdy().slice(0,7),cp:null,cpMsg:''};
 let pst=null;
 function persist(){clearTimeout(pst);ls.s(KEY,JSON.stringify(M))}
 function saveSoon(){clearTimeout(pst);pst=setTimeout(persist,250)}
@@ -369,7 +369,7 @@ function demoRows(){
   return out.reverse();
 }
 function vInsight(){
-  const rows=kwDays(),all=rows.slice().reverse(),list=all.slice(0,S.dn);
+  const rows=kwDays(),all=rows.slice().reverse(),list=all.filter(r=>r.k.slice(0,7)===S.im);
   let h='<div class="ttl"><h1>Insight<small>KEYWORDS</small></h1></div><hr class="rule">';
   {
     if(!SY.repo)h+='<p class="note">GitHub 동기화를 연결하면 다이어리의 수면 점수와 운동 기록을 가져와요.</p>';
@@ -379,8 +379,9 @@ function vInsight(){
   h+='<span class="lb" style="margin-top:14px">KEYWORDS × BODY</span>';
   h+=cmpHtml(cmp(rows,'sl','수면 점수','점'))+cmpHtml(cmp(rows,'ex','전날 운동 시간','분'))+cmpHtml(cmp(rows,'mv','전날 활동량','kcal'));
   h+='<p class="note">기록 수가 적을 때의 차이는 우연일 수 있어요. 참고용으로 봐 주세요.</p>';
-  h+='<div class="sec"><span class="lb">DAILY · 최근 '+list.length+'일 / 전체 '+all.length+'일</span></div>';
-  if(!list.length)h+='<div class="emp">마치기를 누른 날이 생기면 키워드가 여기에 쌓여요.</div>';
+  const im=P(S.im+'-01');
+  h+='<div class="sec"><div class="ttl" style="padding-top:0"><span class="lb">DAILY · '+im.getFullYear()+'년 '+(im.getMonth()+1)+'월 · '+list.length+'일 / 전체 '+all.length+'일</span><div class="pn"><button data-a="iprev">◂ PREV</button><i></i><button class="tdy" data-a="itdy">THIS MONTH</button><i></i><button data-a="inext"'+(S.im>=tdy().slice(0,7)?' disabled':'')+'>NEXT ▸</button></div></div></div>';
+  if(!list.length)h+='<div class="emp">'+(all.length?'이 달에는 기록이 없어요.':'마치기를 누른 날이 생기면 키워드가 여기에 쌓여요.')+'</div>';
   else h+=list.map((r,i)=>{
     const dd=P(r.k),m=[];
     m.push(r.sl!=null?'수면 '+r.sl+'점':'수면 –');
@@ -388,7 +389,6 @@ function vInsight(){
     if(r.mv!=null)m.push('활동 '+fmtN(r.mv)+'kcal');
     return '<div class="ir'+(i===0?' first':'')+'"><div class="d '+dcls(r.k)+'"><b>'+pad(dd.getMonth()+1)+'/'+pad(dd.getDate())+'</b><span>'+SHORT[dd.getDay()]+'</span></div>'+chipsHtml(r.kw)+'<div class="m">'+m.join('<br>')+'</div></div>';
   }).join('');
-  if(all.length>list.length||S.dn>7)h+='<div class="gr" style="margin-top:12px">'+(all.length>list.length?'<button class="btn sm" data-a="more">이전 기록 더 보기 ('+(all.length-list.length)+'일 남음)</button>':'')+(S.dn>7?'<button class="btn sm" data-a="less">접기</button>':'')+'</div>';
   return h;
 }
 function syncStatus(){if(S.msg)return S.msg;if(!SY.last)return '연결됨 · 아직 동기화 전이에요.';const d=new Date(SY.last);return '연결됨 · 마지막 동기화 '+(d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
@@ -496,8 +496,9 @@ const A={
   prev(){S.date=add(S.date,-1);S.mon=S.date.slice(0,8)+'01';render()},
   next(){if(S.date<tdy()){S.date=add(S.date,1);S.mon=S.date.slice(0,8)+'01';render()}},
   tdy(){S.date=tdy();S.mon=S.date.slice(0,8)+'01';render()},
-  more(){S.dn+=14;render()},
-  less(){S.dn=7;render()},
+  iprev(){const c=P(S.im+'-01');S.im=ymd(new Date(c.getFullYear(),c.getMonth()-1,1)).slice(0,7);render()},
+  inext(){if(S.im<tdy().slice(0,7)){const c=P(S.im+'-01');S.im=ymd(new Date(c.getFullYear(),c.getMonth()+1,1)).slice(0,7);render()}},
+  itdy(){S.im=tdy().slice(0,7);render()},
   async cpcopy(){
     const p=pendingDays();if(!p.length)return;
     const use=p.slice(0,31),text=buildPrompt(use);
