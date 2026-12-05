@@ -307,6 +307,7 @@ html.wide.solo.a100 #view{max-width:none}
 body{display:flex;flex-direction:column;justify-content:center}
 #app{width:100%;margin:40px auto 16px;height:min(calc(100dvh - 56px),880px)}
 html.wide #app{height:min(calc(100dvh - 56px),980px)}
+}
 html.wide .nl.sel{background:var(--soft)}
 html.wide .mc.sel{background-color:var(--soft);box-shadow:inset 0 0 0 1px var(--ink)}
 html.wide .wr.sel{background:var(--soft)}
@@ -329,9 +330,11 @@ html.wide #view2{display:block;flex:1;min-width:0;overflow-y:auto;overflow-x:hid
 .rqk .t button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .rqk .b{display:flex;gap:8px;align-items:center;margin-top:2px}
 .rqk .b .go{font-size:12px;font-weight:600;background:var(--ink);color:var(--paper);border-radius:99px;padding:6px 14px}
-.rvc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-.rvc button{font-size:12px;border:1px solid var(--faint);border-radius:99px;padding:6px 12px;background:var(--soft);color:var(--ink)}
-.rvc button small{font-size:10px;color:var(--mut);margin-left:2px}
+.rvc{display:flex;flex-wrap:nowrap;gap:3px;margin:4px 0 10px;overflow-x:auto;scrollbar-width:none}.rvc::-webkit-scrollbar{display:none}
+.rvc button{flex:1 0 auto;white-space:nowrap;text-align:center;font-size:11px;border:1px solid var(--faint);border-radius:99px;padding:6px 5px;background:var(--soft);color:var(--ink)}
+.rvc button i{display:none}
+@media(max-width:600px){.rvc button{font-size:10.5px;padding:6px 4px}.rvc button small{display:none}.rvc button.on small{display:inline}}
+.rvc button small{font-size:9.5px;color:var(--mut);margin-left:1px}
 .rvc button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .rvc button.on small{color:var(--paper);opacity:.7}
 .a1s{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:end;margin:10px 0 6px}
@@ -872,7 +875,7 @@ function vReviewY(y){
     (qc==='ye'?LY:L).push('<button class="wrv" data-a="goDay" data-d="'+k+'"><small style="min-width:36px">'+k.slice(5).replace('-','.')+'</small><span><i style="font-style:normal;color:var(--mut);font-size:11.5px">'+esc(q)+'</i><br>'+(a.join(' ').trim()?esc(a.join('\n').trim()):'<i style="font-style:normal;color:var(--mut)">(아직 답이 없어요)</i>')+'</span></button>')}});
   data.qa=L;data.qy=LY}
  const cur=S.rvc&&data[S.rvc]?S.rvc:'';
- h+='<div class="rvc">'+F.concat([['qa','💭','질문 답',''],['qy','🎄','연말 회고','']]).map(f=>'<button class="'+(cur===f[0]?'on':'')+'" data-a="rvCat" data-c="'+f[0]+'">'+f[1]+' '+f[2]+' <small>'+data[f[0]].length+'</small></button>').join('')+'</div>';
+ h+='<div class="rvc">'+F.concat([['qa','💭','질문 답',''],['qy','🎄','연말 회고','']]).map(f=>'<button class="'+(cur===f[0]?'on':'')+'" data-a="rvCat" data-c="'+f[0]+'"><i>'+f[1]+' </i>'+f[2]+' <small>'+data[f[0]].length+'</small></button>').join('')+'</div>';
  if(cur){const f=F.concat([['qa','💭','질문 답',''],['qy','🎄','연말 회고','']]).find(x=>x[0]===cur);h+='<div class="sec wsec"><span class="lb">'+f[1]+' '+f[2]+(f[3]?' · '+f[3]:'')+' · '+y+'</span>'+(data[cur].length?data[cur].join(''):'<div class="emp">아직 적은 게 없어요.</div>')+'</div>'}
  else h+='<div class="emp">버튼을 누르면 올해 적은 내용을 모아서 보여 줘요.</div>';
  return h;
