@@ -535,13 +535,14 @@ yr:['올해 처음 해 본 일 중 가장 기억에 남는 건?','올해 가장 
 lk:['요즘 가장 좋아하는 소리, 냄새, 장면은?','이유 없이 싫은 것 하나는?','평생 질리지 않을 것 같은 음식은?','나를 기분 좋게 만드는 사소한 습관은?','절대 못 참는 것과 의외로 잘 참는 것은?','가장 좋아하는 계절과 그 이유는?','자꾸 다시 보게 되는 영화나 책이 있다면?','요즘 빠져 있는 취향 하나는?','듣기만 해도 기분 좋아지는 노래는?','좋아하는 사람의 어떤 모습에 마음이 가나?'],
 mo:['쉬는 날 아무 계획이 없다면 가장 하고 싶은 일은?','요즘 아깝지 않게 쓴 돈은 어디에 썼나?','돈이 많아도 아끼고 싶은 것과 없어도 쓰고 싶은 것은?','올해 사길 잘했다고 생각하는 물건은?','나에게 쓰는 돈 중 가장 만족스러운 항목은?','시간이 갑자기 하루 생기면 무엇을 할까?','요즘 사고 싶어서 마음에 담아 둔 것은?','돈 때문에 포기했던 일 중 지금도 아쉬운 건?','나에게 여유란 어떤 상태일까?','즐겨 하는 취미 중 앞으로 더 키우고 싶은 건?'],
 nw:['요즘 하루 중 가장 좋아하는 시간은?','이번 주에 나를 지치게 한 것과 살린 것은?','요즘 자꾸 생각나는 장면이나 말은?','오늘 자기 전에 나에게 해 주고 싶은 말은?','요즘 몸이 보내는 신호는 뭐야?','요즘 연락하고 싶은 사람은 누구야?','최근에 고마웠던 일은?','요즘 잘 지키고 있는 습관과 놓치고 있는 습관은?','오늘 기분을 날씨로 말하면?','이번 주 나에게 점수를 준다면 몇 점일까?'],
-ye:['올해의 한 줄 제목을 붙인다면?','올해 가장 잘한 결정과 후회되는 결정은?','올해 읽거나 본 것 중 하나만 남긴다면?','올해 고마웠던 사람에게 하고 싶은 말은?','내년의 나에게 부탁하고 싶은 것 세 가지는?','올해 놓아주고 싶은 것 하나는?','올해 달성한 목표와 못 이룬 목표는?','올해 나에게 주고 싶은 선물은?','올해 가장 달라진 일상의 모습은?','내년에 꼭 해 보고 싶은 일 한 가지는?']
+ye:['올해 나를 가장 많이 웃게 한 순간은?','올해 내가 제일 뿌듯했던 장면 하나를 떠올려 본다면?','올해 가장 힘들었던 때, 나를 버티게 해 준 건 뭐였을까?','올해 처음으로 시도해 본 것 중 계속하고 싶은 건?','올해 가장 많이 쓴 시간과 돈은 어디에 갔을까? 만족스러웠나?','올해 내가 한 가장 용감한 일은?','올해 가장 아까웠던 시간은? 다시 산다면 어떻게 쓰고 싶어?','올해 나를 성장시킨 사람이나 사건은?','올해 사 놓고 잘 쓴 물건, 안 쓴 물건 하나씩은?','올해 내가 나에게 해 준 가장 좋은 일은?','올해 제일 자주 들었던 노래나 읽었던 글은? 왜 끌렸을까?','올해 가장 맛있었던 음식과 그때 같이 있던 사람은?','올해 기억에 남는 대화 한마디는?','올해 가장 자주 했던 걱정은? 실제로 일어났나?','올해 내가 미뤄 둔 일 중 이제 그만 내려놓고 싶은 건?','올해의 나에게 점수를 준다면 몇 점? 그 이유는?','올해 가장 잘 챙긴 습관과 잘 못 챙긴 습관은?','올해 나를 쉬게 해 준 장소나 시간은?','올해 가장 고마웠던 사람과, 그 사람에게 아직 못 한 말은?','올해 내 몸과 마음이 보낸 신호 중 귀 기울이지 못한 건?','내년 12월의 내가 \'이건 정말 잘했다\'고 말하길 바라는 일은?','내년에는 줄이고 싶은 것 하나, 늘리고 싶은 것 하나는?','내년의 나에게 해 주고 싶은 응원 한마디는?','내년에 가 보고 싶은 곳, 만나고 싶은 사람은?']
 };
 const RQK='diary.v2.rq';
 const RQMAX=5;let RQS={on:true,seen:[],d:'',n:0,id:''},RQ={open:false,day:'',c:'all',id:''};
 try{const o=JSON.parse(localStorage.getItem(RQK)||'null');if(o){RQS.on=o.on!==false;RQS.seen=Array.isArray(o.seen)?o.seen.slice(-60):[];if(o.d===NOW){RQS.d=o.d;RQS.n=+o.n||0;RQS.id=o.id||''}}}catch(e){}
 const rqSave=()=>{try{localStorage.setItem(RQK,JSON.stringify(RQS))}catch(e){}};
 const rqSeason=()=>{const m=NOW.slice(5);return m>='11-20'&&m<='12-31'};
+const RQYL=['올해의 한 줄 제목을 붙인다면?','올해 가장 잘한 결정과 후회되는 결정은?','올해 읽거나 본 것 중 하나만 남긴다면?','올해 고마웠던 사람에게 하고 싶은 말은?','내년의 나에게 부탁하고 싶은 것 세 가지는?','올해 놓아주고 싶은 것 하나는?','올해 달성한 목표와 못 이룬 목표는?','올해 나에게 주고 싶은 선물은?','올해 가장 달라진 일상의 모습은?','내년에 꼭 해 보고 싶은 일 한 가지는?'];
 function rqText(id){const a=id.split(':');return (RQD[a[0]]||[])[+a[1]]||''}
 const rqLeft=()=>RQS.d===NOW?Math.max(0,RQMAX-RQS.n):RQMAX;
 function rqPick(){
@@ -559,7 +560,7 @@ function rqPick(){
 }
 function rqDone(){
  const d=gd(S.cur),m=d&&d.memo;if(!m)return false;
- return Object.keys(RQD).some(c=>RQD[c].some(q=>m.indexOf('Q. '+q)>=0));
+ return Object.keys(RQD).some(c=>RQD[c].some(q=>m.indexOf('Q. '+q)>=0))||RQYL.some(q=>m.indexOf('Q. '+q)>=0);
 }
 function rqHtml(){
  if(!RQS.on||rqDone())return '<div id="rqw"></div>';
@@ -870,7 +871,7 @@ function vReviewY(y){
  const F=[['book','📚','BOOK','읽은 책'],['video','🎬','VIDEO','본 영상'],['event','⚡','EVENT','기억에 남는 일'],['place','📍','PLACE','가 본 곳'],['spend','💳','SPEND','지출']],data={};
  F.forEach(f=>{const L=[];for(let m=0;m<12;m++){const mk=y+'-'+pad(m+1),o=S.d.rv[mk],t=o&&o[f[0]];if(t&&t.trim())L.push('<button class="wrv" data-a="openRv" data-d="'+mk+'-01"><small style="min-width:30px">'+MS[m]+'</small><span>'+esc(t)+'</span></button>')}data[f[0]]=L});
  {const L=[],LY=[];Object.keys(S.d.days).filter(k=>k.indexOf(y+'-')===0).sort().forEach(k=>{const m=S.d.days[k].memo||'';if(m.indexOf('Q. ')<0)return;
-   const ls=m.split('\n');for(let i=0;i<ls.length;i++){const ln=ls[i];if(ln.indexOf('Q. ')!==0)continue;const q=ln.slice(3);const qc=Object.keys(RQD).find(c=>RQD[c].indexOf(q)>=0);if(!qc)continue;
+   const ls=m.split('\n');for(let i=0;i<ls.length;i++){const ln=ls[i];if(ln.indexOf('Q. ')!==0)continue;const q=ln.slice(3);const qc=Object.keys(RQD).find(c=>RQD[c].indexOf(q)>=0)||(RQYL.indexOf(q)>=0?'ye':'');if(!qc)continue;
     let a=[];for(let t=i+1;t<ls.length;t++){if(ls[t].trim()===''&&a.length)break;if(ls[t].trim()==='')continue;a.push(ls[t].indexOf('A. ')===0&&!a.length?ls[t].slice(3):ls[t])}
     (qc==='ye'?LY:L).push('<button class="wrv" data-a="goDay" data-d="'+k+'"><small style="min-width:36px">'+k.slice(5).replace('-','.')+'</small><span><i style="font-style:normal;color:var(--mut);font-size:11.5px">'+esc(q)+'</i><br>'+(a.join(' ').trim()?esc(a.join('\n').trim()):'<i style="font-style:normal;color:var(--mut)">(아직 답이 없어요)</i>')+'</span></button>')}});
   data.qa=L;data.qy=LY}
