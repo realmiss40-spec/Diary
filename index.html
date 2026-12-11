@@ -1533,7 +1533,7 @@ function applyUnit(key,val,del){
  else{const m=t==='m:'?d.memo:t==='w:'?d.wl:d.rv;if(del)delete m[id];else m[id]=val}
 }
 async function gh(method,path,body,accept){
- return fetch('https://api.github.com'+path,{method:method,cache:'no-store',headers:Object.assign({Authorization:'Bearer '+SY.token,Accept:accept||'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined})}
+ return fetch('https://api.github.com'+path,{method:method,cache:'no-store',headers:Object.assign({Authorization:'Bearer '+String(SY.token||'').replace(/[^\x21-\x7e]/g,''),Accept:accept||'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined})}
 function need(r){if(!r.ok){const e=new Error('http'+r.status);e.status=r.status;throw e}return r}
 const photoIds=()=>{const s={};const add=id=>{if(id.charAt(0)==='p')s[id]=1};Object.keys(S.d.days).forEach(k=>S.d.days[k].ph.forEach(add));S.d.notes.forEach(n=>n.ph.forEach(add));return Object.keys(s)};
 const blobUrl=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=rej;f.readAsDataURL(b)});
@@ -1599,7 +1599,7 @@ function syncErr(e){
  if(s===401)return '토큰이 올바르지 않거나 만료됐어요.';
  if(s===403)return '권한이 없거나 요청이 너무 많아요. 토큰의 Contents 읽기·쓰기 권한을 확인해 주세요.';
  if(s===404)return '저장소를 찾을 수 없어요. 이름과, 토큰이 이 저장소에 접근할 수 있는지 확인해 주세요.';
- if(e instanceof TypeError)return '인터넷에 연결할 수 없어요. 연결되면 다시 동기화돼요.';
+ if(e instanceof TypeError)return navigator.onLine===false?'인터넷에 연결할 수 없어요. 연결되면 다시 동기화돼요.':'GitHub에 연결하지 못했어요. 인터넷은 연결돼 있으니 토큰에 공백이나 이상한 글자가 섞였는지 확인하고, 연결 해제 후 토큰을 다시 붙여 넣어 주세요.';
  return '동기화 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.';
 }
 async function syncRun(){
@@ -1610,7 +1610,7 @@ async function syncRun(){
 function syncSoon(){if(!SY.repo||S.mode!=='mine')return;clearTimeout(syT);syT=setTimeout(syncRun,10000)}
 Object.assign(A,{
  syncOn(){
-  const repo=(SYF.repo||'').replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,''),tok=SYF.token||'',e=$('#syncmsg');
+  const repo=(SYF.repo||'').trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,''),tok=(SYF.token||'').replace(/[^\x21-\x7e]/g,''),e=$('#syncmsg');
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){if(e)e.textContent='저장소는 “아이디/저장소이름” 형식으로 적어 주세요.';return}
   if(!tok){if(e)e.textContent='접근 토큰을 붙여 넣어 주세요.';return}
   SY={repo:repo,token:tok,ts:{},h:{},pushed:{},tomb:{},shas:{},fresh:true,last:0};SYF.repo='';SYF.token='';syncSave();SYM='';render(true);syncRun()},
